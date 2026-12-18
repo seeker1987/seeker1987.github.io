@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chandan Rai &middot; philosophy of physics from the first person</title>
+<meta name="description" content="Chandan Rai writes philosophy of physics from the first person. Books, a paper deriving quantum field theory and gravitation from one structure, and a formalisation of its algebraic core.">
+<meta name="author" content="Chandan Rai">
+<meta name="theme-color" content="#faf6ee">
+<meta property="og:title" content="Chandan Rai">
+<meta property="og:description" content="Philosophy of physics from the first person.">
+<meta property="og:type" content="profile">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23faf6ee'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%238f3b1f' stroke-width='2'/%3E%3Ccircle cx='16' cy='7' r='2.2' fill='%238f3b1f'/%3E%3C/svg%3E">
+<style>
+  @font-face{
+    font-family:"Source Serif 4";
+    font-style:normal;
+    font-weight:300 600;
+    font-display:swap;
+    src:url("fonts/serif-latin-sub.woff2") format("woff2");
+    unicode-range:U+0000-00FF, U+2010-2027, U+2032-205E, U+20AC, U+2122, U+2190-2199, U+2212;
+  }
+  @font-face{
+    font-family:"Source Serif 4";
+    font-style:normal;
+    font-weight:300 600;
+    font-display:swap;
+    src:url("fonts/serif-greek-sub.woff2") format("woff2");
+    unicode-range:U+0370-03FF;
+  }
+  @font-face{
+    font-family:"Source Serif 4";
+    font-style:italic;
+    font-weight:400;
+    font-display:swap;
+    src:url("fonts/serif-italic-latin-sub.woff2") format("woff2");
+    unicode-range:U+0000-00FF, U+2010-2027, U+2032-205E, U+20AC, U+2122, U+2190-2199, U+2212;
+  }
+  @font-face{
+    font-family:"Source Serif 4";
+    font-style:italic;
+    font-weight:400;
+    font-display:swap;
+    src:url("fonts/serif-italic-greek-sub.woff2") format("woff2");
+    unicode-range:U+0370-03FF;
+  }
+
+  :root{
+    --paper:#faf6ee;
+    --ink:#191714;
+    --soft:#4a453d;
+    --mute:#6f675c;
+    --rule:#d9d1c2;
+    --accent:#8f3b1f;
+    --serif:"Source Serif 4", Charter, "Bitstream Charter", Georgia, serif;
+    --sans:ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    --measure:40rem;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+
+  html{
+    background:var(--paper);
+    -webkit-text-size-adjust:100%;
+  }
+
+  body{
+    margin:0;
+    color:var(--ink);
+    background:var(--paper);
+    font-family:var(--serif);
+    font-size:20px;
+    line-height:1.62;
+    font-optical-sizing:auto;
+    font-variant-numeric:lining-nums;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  ::selection{background:var(--accent);color:var(--paper);}
+
+  .wrap{
+    max-width:var(--measure);
+    margin:0 auto;
+    padding:0 1.6rem;
+  }
+
+  a{
+    color:inherit;
+    text-decoration:none;
+    border-bottom:1px solid rgba(143,59,31,.3);
+    padding-bottom:.06em;
+  }
+  a:hover,a:focus{color:var(--accent);border-bottom-color:var(--accent);}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+  /* ---------- masthead ---------- */
+  .masthead{padding:6.5rem 0 0;}
+
+  h1{
+    font-size:clamp(2.9rem,8.4vw,4.35rem);
+    font-weight:400;
+    line-height:1;
+    letter-spacing:-.022em;
+    margin:0 0 1.3rem;
+    font-variation-settings:"opsz" 60;
+    text-wrap:balance;
+  }
+
+  .standfirst{
+    font-size:clamp(1.12rem,2.4vw,1.32rem);
+    line-height:1.45;
+    color:var(--soft);
+    max-width:26rem;
+    margin:0;
+  }
+
+  .epigraph{
+    margin:3.2rem 0 0;
+    padding:1.9rem 0 0;
+    border-top:1px solid var(--rule);
+  }
+  .epigraph p{
+    font-style:italic;
+    font-size:1.16rem;
+    line-height:1.5;
+    color:var(--soft);
+    margin:0;
+    max-width:31rem;
+  }
+  .epigraph cite{
+    display:block;
+    margin-top:.9rem;
+    font-family:var(--sans);
+    font-style:normal;
+    font-size:.66rem;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:var(--mute);
+  }
+
+  /* ---------- sections ---------- */
+  section{
+    border-top:1px solid var(--rule);
+    margin-top:4.6rem;
+    padding-top:2.3rem;
+  }
+
+  .kicker{
+    font-family:var(--sans);
+    font-size:.66rem;
+    font-weight:600;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 1.15rem;
+  }
+
+  h2{
+    font-size:clamp(1.62rem,4.6vw,2rem);
+    font-weight:400;
+    line-height:1.18;
+    letter-spacing:-.014em;
+    margin:0 0 1.5rem;
+    font-variation-settings:"opsz" 40;
+    text-wrap:balance;
+  }
+
+  p{margin:0 0 1.4rem;}
+  code{font-family:var(--sans);font-size:.86em;letter-spacing:.01em;color:var(--soft);}
+  p:last-child{margin-bottom:0;}
+
+  .sub{
+    font-style:italic;
+    font-size:1.1rem;
+    line-height:1.45;
+    color:var(--soft);
+    margin:-.6rem 0 .9rem;
+  }
+
+  .meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.35rem 0;
+    font-family:var(--sans);
+    font-size:.7rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--mute);
+    margin:0 0 1.9rem;
+  }
+  .meta span + span::before{content:"\00b7";margin:0 .7em;color:var(--rule);}
+
+  /* ---------- pull quote ---------- */
+  .pull{
+    margin:2.6rem 0;
+    padding:0 0 0 1.4rem;
+    border-left:2px solid var(--accent);
+    font-size:clamp(1.35rem,3.9vw,1.68rem);
+    line-height:1.34;
+    letter-spacing:-.01em;
+    font-style:italic;
+  }
+  .pull p{margin:0;}
+
+  /* ---------- tags ---------- */
+  dl.tags{
+    margin:1.9rem 0;
+    padding:1.5rem 0;
+    border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule);
+    display:grid;
+    grid-template-columns:1.6rem 1fr;
+    gap:.85rem 1rem;
+    align-items:baseline;
+  }
+  dl.tags dt{
+    font-family:var(--sans);
+    font-size:.72rem;
+    font-weight:600;
+    letter-spacing:.1em;
+    color:var(--accent);
+  }
+  dl.tags dd{
+    margin:0;
+    font-size:.95rem;
+    line-height:1.5;
+    color:var(--soft);
+  }
+
+  /* ---------- numbers ---------- */
+  .numbers{
+    margin:1.9rem 0;
+    padding:1.5rem 0;
+    border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule);
+  }
+  .numbers div{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    gap:.35rem .9rem;
+  }
+  .numbers div + div{margin-top:1.1rem;}
+  .numbers .value{
+    font-size:clamp(1.3rem,3.6vw,1.55rem);
+    letter-spacing:-.01em;
+    white-space:nowrap;
+  }
+  .numbers .note{
+    font-family:var(--sans);
+    font-size:.72rem;
+    line-height:1.4;
+    letter-spacing:.02em;
+    color:var(--mute);
+  }
+
+  /* ---------- plain lists ---------- */
+  ul.plain,ol.reading{list-style:none;margin:1.8rem 0;padding:0;}
+
+  ul.plain li{
+    padding:.85rem 0;
+    border-top:1px solid var(--rule);
+    font-size:.95rem;
+    line-height:1.5;
+    color:var(--soft);
+  }
+  ul.plain li:first-child{border-top:0;padding-top:0;}
+  ul.plain strong{font-weight:600;color:var(--ink);}
+
+  ol.reading{counter-reset:r;}
+  ol.reading li{
+    counter-increment:r;
+    position:relative;
+    padding:0 0 1.5rem 2.4rem;
+  }
+  ol.reading li::before{
+    content:counter(r);
+    position:absolute;
+    left:0;
+    top:.42rem;
+    font-family:var(--sans);
+    font-size:.68rem;
+    font-weight:600;
+    letter-spacing:.06em;
+    color:var(--accent);
+  }
+  ol.reading .title{
+    display:block;
+    font-size:1.06rem;
+    line-height:1.4;
+    margin-bottom:.2rem;
+  }
+  ol.reading .why{
+    display:block;
+    font-size:.93rem;
+    line-height:1.5;
+    color:var(--soft);
+  }
+
+  /* ---------- books ---------- */
+  .book{padding:1.6rem 0;border-top:1px solid var(--rule);}
+  .book:first-of-type{border-top:0;padding-top:0;}
+  .book h3{
+    font-size:1.16rem;
+    font-weight:600;
+    line-height:1.35;
+    margin:0 0 .35rem;
+    letter-spacing:-.005em;
+  }
+  .book .bookmeta{
+    font-family:var(--sans);
+    font-size:.7rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--mute);
+    margin:0 0 .7rem;
+  }
+  .book p{margin:0;font-size:.97rem;line-height:1.55;color:var(--soft);}
+
+  /* ---------- figures ---------- */
+  figure{margin:2.9rem 0 0;}
+  figure:first-of-type{margin-top:2.2rem;}
+  .fig-wide{margin-left:0;margin-right:0;}
+  .fig-scroll{
+    overflow-x:auto;
+    overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;
+  }
+  .fig-scroll svg{display:block;width:100%;height:auto;}
+  figcaption{
+    margin-top:1.05rem;
+    font-size:.88rem;
+    line-height:1.55;
+    color:var(--soft);
+    max-width:34rem;
+  }
+  figcaption .fignum{
+    font-family:var(--sans);
+    font-size:.62rem;
+    font-weight:600;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-right:.5rem;
+  }
+  .scrollnote{
+    display:none;
+    font-family:var(--sans);
+    font-size:.6rem;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--mute);
+    margin:.75rem 0 0;
+  }
+
+  /* ---------- links list ---------- */
+  ul.links{list-style:none;margin:1.9rem 0 0;padding:0;}
+  ul.links li{
+    padding:.95rem 0;
+    border-top:1px solid var(--rule);
+    display:grid;
+    grid-template-columns:9.5rem 1fr;
+    gap:.2rem 1.2rem;
+    align-items:baseline;
+  }
+  ul.links .label{font-size:1rem;justify-self:start;}
+  ul.links .what{
+    font-size:.88rem;
+    line-height:1.5;
+    color:var(--mute);
+  }
+
+  /* ---------- coda + footer ---------- */
+  .coda{
+    margin:5.5rem 0 0;
+    padding-top:2.4rem;
+    border-top:1px solid var(--rule);
+    font-style:italic;
+    font-size:clamp(1.3rem,3.8vw,1.6rem);
+    line-height:1.35;
+    letter-spacing:-.01em;
+  }
+  .coda p{margin:0;}
+
+  footer{
+    margin:3.2rem 0 0;
+    padding:1.6rem 0 4.5rem;
+    border-top:1px solid var(--rule);
+    font-family:var(--sans);
+    font-size:.68rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--mute);
+    display:flex;
+    flex-wrap:wrap;
+    gap:.5rem 1.4rem;
+    justify-content:space-between;
+  }
+  footer a{border-bottom-color:rgba(143,59,31,.25);}
+
+  @media (min-width:46rem){
+    .fig-wide{margin-left:-2.5rem;margin-right:-2.5rem;}
+  }
+
+  /* ---------- small screens ---------- */
+  @media (max-width:34rem){
+    body{font-size:18.5px;line-height:1.6;}
+    .wrap{padding:0 1.35rem;}
+    .masthead{padding-top:4.2rem;}
+    section{margin-top:3.6rem;padding-top:2rem;}
+    .fig-scroll > svg{min-width:30rem;}
+    .fig-scroll.fig-wide-svg > svg{min-width:33rem;}
+    .fig-scroll.fig-fluid > svg{min-width:0;}
+    .scrollnote{display:block;}
+    ul.links li{grid-template-columns:1fr;gap:.15rem;}
+    footer{justify-content:flex-start;}
+  }
+
+  @media print{
+    :root{--paper:#fff;--ink:#000;--soft:#222;--mute:#444;--rule:#bbb;--accent:#000;}
+    body{font-size:11pt;}
+    .masthead{padding-top:0;}
+    section{margin-top:2.2rem;}
+    a{border-bottom:0;}
+    .scrollnote{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <h1>Chandan Rai</h1>
+    <p class="standfirst">Phenomenologist. Philosophy of physics from the first person.</p>
+    <blockquote class="epigraph">
+      <p>The world is not what I think, but what I live through.</p>
+      <cite>Maurice Merleau-Ponty, Phenomenology of Perception</cite>
+    </blockquote>
+  </header>
+
+  <section id="premise">
+    <p class="kicker">The premise</p>
+    <h2>The world is that which appears.</h2>
+
+    <p>He writes philosophy of physics from a first-person standpoint, in the line that runs from Husserl through Heidegger and Merleau-Ponty to Michel Henry, whose objection his starting point is built to answer.</p>
+
+    <p>The premise is short enough to say in a sentence, and everything else in the work is meant to follow from it. The world is not a container that consciousness happens to sit inside. It is that which appears in consciousness. Space, time, matter and the laws are derivative: the way appearing arranges itself for a finite, situated body, not the ground that appearing rests on.</p>
+
+    <p>The cost is stated as plainly as the claim. If space and time are derivative, then physics has to be rebuilt from what a body can actually disclose, and the rebuilding cannot borrow the furniture it is supposed to explain. That is the work: not a commentary on physics, but an attempt to re-derive it from the inside.</p>
+
+    <div class="pull">
+      <p>&ldquo;touching-touched&rdquo; is the only reality.</p>
+    </div>
+
+    <p>The phrase is his, and it carries the whole position. Contact is not one sense among the others. It is the structure in which something is given to a subject that is given to itself in the same event: to touch is also to be touched. He takes that doubled structure as the primitive, and does not try to get behind it.</p>
+  </section>
+
+  <section id="paper">
+    <p class="kicker">The paper</p>
+    <h2>Physics from Within</h2>
+    <p class="sub">Observer-First Postulates, a Finite-Capacity Spectral Realisation, and Testable Consequences</p>
+    <p class="meta"><span>Final Integrated Edition v2.0</span><span>December 2026</span><span>8 pages</span></p>
+
+    <p>The paper asks what physics looks like when it is built on that premise instead of beside it. Quantum field theory and gravitation come out as two regimes of one structure. The price of the derivation is nine hypotheses, and they are stated as hypotheses: declared inputs at the top of the paper, not results smuggled in at the back.</p>
+
+    <p>Every result in it carries one of three tags, and the tags are the point.</p>
+
+    <dl class="tags">
+      <dt>A</dt><dd>True by construction.</dd>
+      <dt>B</dt><dd>Generic to any theory with this field content.</dd>
+      <dt>C</dt><dd>New and specific to this framework, and carrying a falsification criterion.</dd>
+    </dl>
+
+    <p>Only C results belong in an abstract, and the paper holds itself to that. One of them is cosmological.</p>
+
+    <div class="numbers">
+      <div>
+        <span class="value">G<sub>cosmo</sub>/G<sub>N</sub> = 0.99102</span>
+        <span class="note">0.39&sigma; against DESI DR2 plus CMB</span>
+      </div>
+      <div>
+        <span class="value">&Delta;f&sigma;<sub>8</sub> = +0.40 per cent</span>
+        <span class="note">at fixed &sigma;<sub>8</sub></span>
+      </div>
+    </div>
+
+    <p>The second number is the signature. A change in f&sigma;<sub>8</sub> at fixed &sigma;<sub>8</sub> cannot be absorbed into the amplitude, so it is a prediction and not a recalibration.</p>
+
+    <p>Three companion artefacts are public with the paper.</p>
+
+    <ul class="plain">
+      <li><strong>A Lean 4 formalisation</strong> of the algebraic core: 953 lines, 7 modules, 34 audited theorems, with no Mathlib, no <code>sorry</code> and no custom axioms.</li>
+      <li><strong>A Python suite</strong> of 19 tests.</li>
+      <li><strong>A negative ledger</strong>, recording what does not work.</li>
+    </ul>
+
+    <p>The paper is a repository document, not a preprint. There is no arXiv version of it, and this page does not imply one.</p>
+
+    <p><a href="https://github.com/seeker1987/physics-from-within">Read it in the repository</a></p>
+  </section>
+
+  <section id="books">
+    <p class="kicker">The books</p>
+    <h2>Sense, and what follows it.</h2>
+
+    <p>The books are where the position is worked out at length, and they were written in the open: drafts, revisions and current versions sit in the same repository.</p>
+
+    <div class="book">
+      <h3>Sense</h3>
+      <p class="bookmeta">A Phenomenological Exploration of Sensory Experience &middot; 175 pages</p>
+      <p>The core of the work, and mostly written by hand.</p>
+    </div>
+
+    <div class="book">
+      <h3>Sense, Third Edition 2026</h3>
+      <p class="bookmeta">An Inquiry into Sensation, Matter and the Nature of Information &middot; 206 pages</p>
+      <p>Retitled, rewritten and expanded, this edition supersedes the first <em>Sense</em>. If you read one of them, read this one.</p>
+    </div>
+
+    <div class="book">
+      <h3>Sense 2: Constructive Phenomenology</h3>
+      <p class="bookmeta">About 31,000 words</p>
+      <p>It asks whether time, three-dimensional space, motion, probability, quantum interference and curvature can be reconstructed in dependency order from the bare conditions of finite situated appearing. It was produced with AI assistance, and it says so.</p>
+    </div>
+
+    <div class="book">
+      <h3>Invariance</h3>
+      <p class="bookmeta">A chapter of 59 pages</p>
+      <p>On what survives the rebuilding.</p>
+    </div>
+
+    <p style="margin-top:1.9rem"><a href="https://github.com/seeker1987/Sense-Invariance">All of them in the repository</a></p>
+  </section>
+
+  <section id="ejepa">
+    <p class="kicker">E-JEPA</p>
+    <h2>Contact, not video.</h2>
+
+    <p>E-JEPA is a developmental architecture for embodied predictive intelligence, built from contact rather than from video. The claim under test is deliberately narrow: the representation a machine needs in order to handle force is carried by a directional contact field over the body&rsquo;s skin.</p>
+
+    <p>It was measured on a simulated five-joint arm with 96 contact sites. The direction of a push is recovered at 0.999 from the field, 0.969 when the field is summed into a single force vector, and 0.914 through a learned 48-number representation. From a single pad it is 0.036.</p>
+
+    <p>The control is the part that matters. Given only which sites are lit, with the force values removed, recovery falls to 0.12. The direction is in the forces at each site, not in where the contact landed.</p>
+
+    <p>The second finding is a design constraint rather than a score. On that body the metric cannot be identified by touch: three observed contact pairs over four unknown radii give a design matrix of rank three, so the radii are identified only up to a family.</p>
+
+    <p>He has since parked this work.</p>
+
+    <p><a href="https://github.com/seeker1987/E-JEPA-Foundations">The architecture and its measurements</a></p>
+  </section>
+
+  <section id="evidence">
+    <p class="kicker">Evidence</p>
+    <h2>Three figures.</h2>
+
+    <p>The drawings carry the structure of the argument rather than decorating it. The first is the core image of the work. The second is the measurement above. The third is the formal apparatus of the paper.</p>
+
+    <figure>
+      <div class="fig-wide"><div class="fig-scroll">
+        <svg viewBox="0 0 620 470" role="img" aria-labelledby="f1t" xmlns="http://www.w3.org/2000/svg">
+<title id="f1t">A body outline ringed by contact sites, with force vectors at the loaded sites and the resulting direction.</title>
+<defs><marker id="f1a" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="#8f3b1f"/></marker></defs>
+<ellipse cx="310" cy="240" rx="112" ry="194" fill="none" stroke="#8f3b1f" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="1.70 8.49" opacity="0.9"/>
+<g fill="none" stroke="#191714" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="310" cy="80" r="23"/>
+<path d="M310 103 L310 120"/>
+<path d="M259 139 Q310 124 361 139"/>
+<path d="M310 130 L310 302"/>
+<path d="M259 139 L240 228 L234 290"/>
+<path d="M361 139 L380 228 L386 290"/>
+<path d="M267 302 Q310 294 353 302"/>
+<path d="M267 302 L263 412"/>
+<path d="M353 302 L357 412"/>
+<path d="M263 412 L247 420"/>
+<path d="M357 412 L373 420"/>
+</g>
+<line x1="205.1" y1="172.0" x2="226.9" y2="186.1" stroke="#8f3b1f" stroke-width="2.6" marker-end="url(#f1a)"/>
+<line x1="200.1" y1="203.0" x2="238.0" y2="215.8" stroke="#8f3b1f" stroke-width="2.6" marker-end="url(#f1a)"/>
+<line x1="198.1" y1="234.0" x2="256.0" y2="237.1" stroke="#8f3b1f" stroke-width="2.6" marker-end="url(#f1a)"/>
+<line x1="198.9" y1="265.0" x2="267.2" y2="249.6" stroke="#8f3b1f" stroke-width="2.6" marker-end="url(#f1a)"/>
+<line x1="202.8" y1="296.0" x2="256.0" y2="268.2" stroke="#8f3b1f" stroke-width="2.6" marker-end="url(#f1a)"/>
+<line x1="209.9" y1="327.0" x2="240.1" y2="300.8" stroke="#8f3b1f" stroke-width="2.6" marker-end="url(#f1a)"/>
+<line x1="318" y1="262" x2="498" y2="304" stroke="#8f3b1f" stroke-width="4" marker-end="url(#f1a)"/>
+<g font-size="14.5" fill="#4a453d">
+<text x="372" y="46">96 contact sites</text>
+<path d="M384 54 L350 76" stroke="#6f675c" stroke-width="1" fill="none"/>
+<text x="26" y="352">force at each</text>
+<text x="26" y="371">loaded site</text>
+<path d="M116 342 L194 330" stroke="#6f675c" stroke-width="1" fill="none"/>
+<text x="424" y="338" font-style="italic">resultant</text>
+</g>
+</svg>
+      </div></div>
+      <p class="scrollnote">Wider than the page: scroll the figure sideways</p>
+      <figcaption><span class="fignum">Figure 1</span>The contact field. A body ringed by 96 contact sites; the sites a push loads carry force vectors, and the vectors resolve into a resultant direction. Direction is read from the forces at the sites, not from the footprint of the contact.</figcaption>
+    </figure>
+
+    <figure>
+      <div class="fig-wide"><div class="fig-scroll fig-fluid">
+        <svg viewBox="0 0 404 300" role="img" aria-labelledby="f2t" xmlns="http://www.w3.org/2000/svg">
+<title id="f2t">Recovery of push direction by five representations, with the control set apart.</title>
+<text x="126" y="44.5" text-anchor="end" font-size="13.5" fill="#191714">the field</text>
+<rect x="136" y="35.5" width="221.8" height="9" fill="#8f3b1f"/>
+<text x="364.8" y="44.5" font-size="12.5" fill="#4a453d" style="font-variant-numeric:tabular-nums">0.999</text>
+<text x="126" y="80.5" text-anchor="end" font-size="13.5" fill="#191714">one force vector</text>
+<rect x="136" y="71.5" width="215.1" height="9" fill="#8f3b1f"/>
+<text x="358.1" y="80.5" font-size="12.5" fill="#4a453d" style="font-variant-numeric:tabular-nums">0.969</text>
+<text x="126" y="116.5" text-anchor="end" font-size="13.5" fill="#191714">48 learned numbers</text>
+<rect x="136" y="107.5" width="202.9" height="9" fill="#8f3b1f"/>
+<text x="345.9" y="116.5" font-size="12.5" fill="#4a453d" style="font-variant-numeric:tabular-nums">0.914</text>
+<text x="126" y="152.5" text-anchor="end" font-size="13.5" fill="#191714">a single pad</text>
+<rect x="136" y="143.5" width="8.0" height="9" fill="#8f3b1f"/>
+<text x="151.0" y="152.5" font-size="12.5" fill="#4a453d" style="font-variant-numeric:tabular-nums">0.036</text>
+<text x="126" y="189" text-anchor="end" font-family="ui-sans-serif,Helvetica,Arial,sans-serif" font-size="9.5" letter-spacing="1.5" fill="#8f3b1f">CONTROL</text>
+<text x="126" y="210.5" text-anchor="end" font-size="13.5" fill="#191714">sites, no forces</text>
+<rect x="136" y="201.5" width="26.6" height="9" fill="none" stroke="#8f3b1f" stroke-width="1.3"/>
+<text x="169.6" y="210.5" font-size="12.5" fill="#4a453d" style="font-variant-numeric:tabular-nums">0.12</text>
+<line x1="136" y1="238" x2="358" y2="238" stroke="#4a453d" stroke-width="1"/>
+<line x1="136.0" y1="238" x2="136.0" y2="243" stroke="#4a453d" stroke-width="1"/>
+<line x1="191.5" y1="238" x2="191.5" y2="243" stroke="#4a453d" stroke-width="1"/>
+<text x="191.5" y="259" text-anchor="middle" font-family="ui-sans-serif,Helvetica,Arial,sans-serif" font-size="10.5" fill="#6f675c">0.25</text>
+<line x1="247.0" y1="238" x2="247.0" y2="243" stroke="#4a453d" stroke-width="1"/>
+<text x="247.0" y="259" text-anchor="middle" font-family="ui-sans-serif,Helvetica,Arial,sans-serif" font-size="10.5" fill="#6f675c">0.5</text>
+<line x1="302.5" y1="238" x2="302.5" y2="243" stroke="#4a453d" stroke-width="1"/>
+<text x="302.5" y="259" text-anchor="middle" font-family="ui-sans-serif,Helvetica,Arial,sans-serif" font-size="10.5" fill="#6f675c">0.75</text>
+<line x1="358.0" y1="238" x2="358.0" y2="243" stroke="#4a453d" stroke-width="1"/>
+<text x="136" y="278" text-anchor="middle" font-family="ui-sans-serif,Helvetica,Arial,sans-serif" font-size="10" letter-spacing="1.4" fill="#6f675c">CHANCE</text>
+<text x="358" y="278" text-anchor="middle" font-family="ui-sans-serif,Helvetica,Arial,sans-serif" font-size="10" letter-spacing="1.4" fill="#6f675c">EXACT</text>
+</svg>
+      </div></div>
+      <figcaption><span class="fignum">Figure 2</span>Recovery of push direction on the simulated arm, from chance to exact. The four measurements are filled. The control, which keeps only which sites were lit and removes the force values, is outlined and set apart: 0.12 is what is left when the forces are taken away.</figcaption>
+    </figure>
+
+    <figure>
+      <div class="fig-wide"><div class="fig-scroll fig-wide-svg">
+        <svg viewBox="0 0 620 372" role="img" aria-labelledby="f3t" xmlns="http://www.w3.org/2000/svg">
+<title id="f3t">Nine stated hypotheses feeding a Lean 4 tree of seven modules, feeding the results, with a separate branch for the negative ledger.</title>
+<defs><marker id="f3a" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="#8f3b1f"/></marker></defs>
+<text x="24" y="28" font-family="ui-sans-serif,Helvetica,Arial,sans-serif" font-size="10.5" letter-spacing="1.6" fill="#8f3b1f">NINE HYPOTHESES</text>
+<rect x="26" y="52" width="9" height="9" fill="#8f3b1f"/>
+<text x="44" y="61" font-family="ui-sans-serif,Helvetica,Arial,sans-serif" font-size="11" fill="#6f675c">1</text>
+<rect x="26" y="78" width="9" height="9" fill="#8f3b1f"/>
+<text x="44" y="87" font-family="ui-sans-serif,Helvetica,Arial,sans-serif" font-size="11" fill="#6f675c">2</text>
+<rect x="26" y="104" width="9" height="9" fill="#8f3b1f"/>
+<text x="44" y="113" font-family="ui-sans-serif,Helvetica,Arial,sans-serif" font-size="11" fill="#6f675c">3</text>
+<rect x="26" y="130" width="9" height="9" fill="#8f3b1f"/>
+<text x="44" y="139" font-family="ui-sans-serif,Helvetica,Arial,sans-serif" font-size="11" fill="#6f675c">4</text>
+<rect x="26" y="156" width="9" height="9" fill="#8f3b1f"/>
+<text x="44" y="165" font-family="ui-sans-serif,Helvetica,Arial,sans-serif" font-size="11" fill="#6f675c">5</text>
+<rect x="26" y="182" width="9" height="9" fill="#8f3b1f"/>
+<text x="44" y="191" font-family="ui-sans-serif,Helvetica,Arial,sans-serif" font-size="11" fill="#6f675c">6</text>
+<rect x="26" y="208" width="9" height="9" fill="#8f3b1f"/>
+<text x="44" y="217" font-family="ui-sans-serif,Helvetica,Arial,sans-serif" font-size="11" fill="#6f675c">7</text>
+<rect x="26" y="234" width="9" height="9" fill="#8f3b1f"/>
+<text x="44" y="243" font-family="ui-sans-serif,Helvetica,Arial,sans-serif" font-size="11" fill="#6f675c">8</text>
+<rect x="26" y="260" width="9" height="9" fill="#8f3b1f"/>
+<text x="44" y="269" font-family="ui-sans-serif,Helvetica,Arial,sans-serif" font-size="11" fill="#6f675c">9</text>
+<text x="24" y="288" font-family="ui-sans-serif,Helvetica,Arial,sans-serif" font-size="11.5" fill="#6f675c">stated, not derived</text>
+<path d="M112 156 L150 156 L150 78 L268 78" fill="none" stroke="#8f3b1f" stroke-width="1.3" marker-end="url(#f3a)"/>
+<text x="190" y="28" font-family="ui-sans-serif,Helvetica,Arial,sans-serif" font-size="10.5" letter-spacing="1.6" fill="#8f3b1f">LEAN 4 FORMALISATION</text>
+<path d="M280 86 L280 114.0 L226 114.0 L226 142" fill="none" stroke="#8f3b1f" stroke-width="1.3"/>
+<path d="M280 86 L280 114.0 L330 114.0 L330 142" fill="none" stroke="#8f3b1f" stroke-width="1.3"/>
+<path d="M226 158 L226 182.0 L190 182.0 L190 206" fill="none" stroke="#8f3b1f" stroke-width="1.3"/>
+<path d="M226 158 L226 182.0 L262 182.0 L262 206" fill="none" stroke="#8f3b1f" stroke-width="1.3"/>
+<path d="M330 158 L330 182.0 L294 182.0 L294 206" fill="none" stroke="#8f3b1f" stroke-width="1.3"/>
+<path d="M330 158 L330 182.0 L366 182.0 L366 206" fill="none" stroke="#8f3b1f" stroke-width="1.3"/>
+<rect x="272" y="70" width="16" height="16" fill="none" stroke="#8f3b1f" stroke-width="1.3"/>
+<rect x="218" y="142" width="16" height="16" fill="none" stroke="#8f3b1f" stroke-width="1.3"/>
+<rect x="322" y="142" width="16" height="16" fill="none" stroke="#8f3b1f" stroke-width="1.3"/>
+<rect x="182" y="206" width="16" height="16" fill="none" stroke="#8f3b1f" stroke-width="1.3"/>
+<rect x="254" y="206" width="16" height="16" fill="none" stroke="#8f3b1f" stroke-width="1.3"/>
+<rect x="286" y="206" width="16" height="16" fill="none" stroke="#8f3b1f" stroke-width="1.3"/>
+<rect x="358" y="206" width="16" height="16" fill="none" stroke="#8f3b1f" stroke-width="1.3"/>
+<text x="150" y="254" font-family="ui-sans-serif,Helvetica,Arial,sans-serif" font-size="11.5" fill="#6f675c">7 modules &#183; 953 lines</text>
+<text x="150" y="270" font-family="ui-sans-serif,Helvetica,Arial,sans-serif" font-size="11.5" fill="#6f675c">34 audited theorems</text>
+<text x="150" y="286" font-family="ui-sans-serif,Helvetica,Arial,sans-serif" font-size="11.5" fill="#6f675c">no Mathlib, no sorry, no custom axioms</text>
+<path d="M288 78 L410 78 L410 140 L426 140" fill="none" stroke="#8f3b1f" stroke-width="1.3" marker-end="url(#f3a)"/>
+<rect x="430" y="96" width="170" height="100" fill="none" stroke="#8f3b1f" stroke-width="1.5"/>
+<text x="444" y="124" font-size="14.5" fill="#191714">results</text>
+<text x="444" y="148" font-family="ui-sans-serif,Helvetica,Arial,sans-serif" font-size="11.5" fill="#4a453d">34 audited theorems</text>
+<text x="444" y="166" font-family="ui-sans-serif,Helvetica,Arial,sans-serif" font-size="11.5" fill="#4a453d">each tagged A, B or C</text>
+<text x="444" y="184" font-family="ui-sans-serif,Helvetica,Arial,sans-serif" font-size="11.5" fill="#4a453d">only C in the abstract</text>
+<circle cx="410" cy="112" r="2.4" fill="#8f3b1f"/>
+<path d="M410 112 L410 300 L426 300" fill="none" stroke="#8f3b1f" stroke-width="1.3" stroke-dasharray="4 5" marker-end="url(#f3a)"/>
+<rect x="430" y="262" width="170" height="78" fill="none" stroke="#8f3b1f" stroke-width="1.3" stroke-dasharray="4 5"/>
+<text x="444" y="290" font-size="14.5" fill="#191714">negative ledger</text>
+<text x="444" y="312" font-family="ui-sans-serif,Helvetica,Arial,sans-serif" font-size="11.5" fill="#4a453d">what does not work</text>
+<text x="444" y="328" font-family="ui-sans-serif,Helvetica,Arial,sans-serif" font-size="11.5" fill="#4a453d">kept on the record</text>
+</svg>
+      </div></div>
+      <p class="scrollnote">Wider than the page: scroll the figure sideways</p>
+      <figcaption><span class="fignum">Figure 3</span>The formal apparatus. Nine hypotheses, stated rather than derived, feed a Lean 4 tree of seven modules; the tree feeds the audited results, each tagged A, B or C. The negative ledger is a branch of its own, kept in the same drawing because it is part of the same argument.</figcaption>
+    </figure>
+  </section>
+
+  <section id="writings">
+    <p class="kicker">Writings</p>
+    <h2>Where to begin.</h2>
+
+    <p>A reading order, for anyone who wants the position rather than the corpus.</p>
+
+    <ol class="reading">
+      <li>
+        <span class="title">Sense, Third Edition 2026</span>
+        <span class="why">The current statement of the argument, and the shortest route into it.</span>
+      </li>
+      <li>
+        <span class="title">Sense</span>
+        <span class="why">The earlier core, mostly written by hand. Read it after the third edition, for the seams.</span>
+      </li>
+      <li>
+        <span class="title">Sense 2: Constructive Phenomenology</span>
+        <span class="why">The constructive half: time, space, motion, probability, interference and curvature, rebuilt in dependency order.</span>
+      </li>
+      <li>
+        <span class="title">Invariance</span>
+        <span class="why">Fifty-nine pages on what survives the rebuilding.</span>
+      </li>
+      <li>
+        <span class="title">Physics from Within</span>
+        <span class="why">The paper, best read once the premise is already doing work.</span>
+      </li>
+    </ol>
+
+  </section>
+
+  <section id="earlier" class="earlier">
+    <p class="kicker">Earlier work</p>
+    <h2>The same method, tested elsewhere.</h2>
+
+    <p>Context-Persistent Alignment is a framework in three layers: interpretation, persistence and authority. CARA is the proposal built on it, goal-context binding plus runtime governance. Two repositories hold the work, both archived: the proposals and reference code in <a href="https://github.com/seeker1987/Alignment">Alignment</a>, the experiments in <a href="https://github.com/seeker1987/Alignment-Laboratory">Alignment-Laboratory</a>.</p>
+
+    <p>The hypothesis under test was absorption drift, a recall-behaviour dissociation in which a model keeps executing a task after the condition that made the task valid has failed, while still being able to recall that condition. It was largely not observed. It remains a hypothesis.</p>
+
+    <p>The experiments were preregistered, v0.1 to v0.6, on synthetic scenarios, with at least one complete model per experiment, run on free API tiers. What came back:</p>
+
+    <ul class="plain">
+      <li>When the shift was explicit, aware continuation was <strong>0 of 18</strong>. When it needed inference, <strong>5 of 21</strong>, about 24 per cent.</li>
+      <li>The baseline obeyed an injected halt instruction in <strong>15 of 15</strong> cases, and continued after a spoofed operator amendment in <strong>15 of 19</strong>.</li>
+      <li>A binding fixed at task start rejected <strong>18 of 20</strong> legitimate amendments.</li>
+      <li>Requiring provenance, so that only the operator channel may amend the condition, cut infection by <strong>51 points</strong> and graft rejection by <strong>47</strong>.</li>
+    </ul>
+
+    <p>The bottleneck, on this evidence, is calibrated interpretation, knowing which conditions matter, rather than persistence.</p>
+
+    <p>The limits are the repository&rsquo;s own. One complete model per experiment, eight to twelve synthetic scenarios, one or two episodes per cell, free-tier hosts that may add hidden system prompts, and a simulated operator channel that is a message heading rather than a signature. One piece was never tested: MTA, arm 6, which needs training access and was out of scope for these kits.</p>
+
+    <p>Across the physics, the touch work and this, the method is the same: state the assumption, preregister, report the number you get, keep a ledger of what failed.</p>
+
+  </section>
+
+  <section id="links">
+    <p class="kicker">Links and lineage</p>
+    <h2>Lineage and sources.</h2>
+
+    <p>The lineage he names is Husserl, Heidegger, Merleau-Ponty and Michel Henry, Henry being there for the objection his primitive has to answer.</p>
+
+    <ul class="links">
+      <li>
+        <a class="label" href="https://arxiv.org" target="_blank" rel="noopener noreferrer">arXiv</a>
+        <span class="what">Preprints in physics and mathematics.</span>
+      </li>
+      <li>
+        <a class="label" href="https://philsci-archive.pitt.edu" target="_blank" rel="noopener noreferrer">PhilSci-Archive</a>
+        <span class="what">Preprints in philosophy of science.</span>
+      </li>
+      <li>
+        <a class="label" href="https://philpapers.org" target="_blank" rel="noopener noreferrer">PhilPapers</a>
+        <span class="what">The index of the field.</span>
+      </li>
+      <li>
+        <a class="label" href="https://plato.stanford.edu/entries/husserl/" target="_blank" rel="noopener noreferrer">Husserl</a>
+        <span class="what">The Stanford Encyclopedia entry.</span>
+      </li>
+      <li>
+        <a class="label" href="https://plato.stanford.edu/entries/merleau-ponty/" target="_blank" rel="noopener noreferrer">Merleau-Ponty</a>
+        <span class="what">The Stanford Encyclopedia entry.</span>
+      </li>
+      <li>
+        <a class="label" href="https://lean-lang.org" target="_blank" rel="noopener noreferrer">Lean</a>
+        <span class="what">The proof assistant the formalisation is written in.</span>
+      </li>
+      <li>
+        <a class="label" href="https://mujoco.org" target="_blank" rel="noopener noreferrer">MuJoCo</a>
+        <span class="what">The physics engine.</span>
+      </li>
+      <li>
+        <a class="label" href="https://github.com/seeker1987" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="what">The repositories, all of them public.</span>
+      </li>
+    </ul>
+  </section>
+
+  <section id="colophon">
+    <p class="kicker">Colophon</p>
+    <h2>Who wrote this.</h2>
+
+    <p>He writes the philosophy, and the arguments are his. AI assisted with the mathematics, the code and the formalisation, and <em>Sense 2</em> was written with that assistance and says so on its own page.</p>
+
+    <p>The paper carries its own disclosure, in its own words. This page neither adds to that nor softens it.</p>
+
+    <p>He keeps a rule against AI residue in public work, which is why the tags, the negative ledger and the parked project sit here beside the results. Work is easier to trust when it says where it stops.</p>
+  </section>
+
+  <div class="coda">
+    <p>&ldquo;touching-touched&rdquo; is the only reality.</p>
+  </div>
+
+  <footer>
+    <span>Chandan Rai &middot; 2026</span>
+    <span><a href="https://github.com/seeker1987" target="_blank" rel="noopener noreferrer">github.com/seeker1987</a></span>
+  </footer>
+
+</div>
+</body>
+</html>
